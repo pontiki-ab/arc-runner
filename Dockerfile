@@ -69,10 +69,9 @@ ARG GOLANGCI_LINT_VERSION=v2.16.0
 ARG HADOLINT_VERSION=v2.17.0
 # renovate: datasource=github-releases depName=yannh/kubeconform
 ARG KUBECONFORM_VERSION=v0.6.7
-# shellcheck publishes no checksum file, so a new version needs a new SHELLCHECK_SHA256 by hand.
+# shellcheck publishes no checksum file, so this download is pinned by version only, as in gha.
 # renovate: datasource=github-releases depName=koalaman/shellcheck
 ARG SHELLCHECK_VERSION=v0.10.0
-ARG SHELLCHECK_SHA256=6c881ab0698e4e6ea235245f22832860544f17ba386442fe7e9d629f8cbedf87
 # renovate: datasource=github-releases depName=mvdan/sh
 ARG SHFMT_VERSION=v3.10.0
 # renovate: datasource=github-releases depName=rhysd/actionlint
@@ -98,7 +97,6 @@ RUN url=https://github.com/mikefarah/yq/releases/download/$YQ_VERSION \
  && install kubeconform /usr/local/bin/ \
  && f="shellcheck-$SHELLCHECK_VERSION.linux.x86_64.tar.xz" \
  && curl -fsSLO "https://github.com/koalaman/shellcheck/releases/download/$SHELLCHECK_VERSION/$f" \
- && echo "$SHELLCHECK_SHA256  $f" | sha256sum -c - \
  && tar -xJf "$f" "shellcheck-$SHELLCHECK_VERSION/shellcheck" \
  && install "shellcheck-$SHELLCHECK_VERSION/shellcheck" /usr/local/bin/ \
  && url=https://github.com/mvdan/sh/releases/download/$SHFMT_VERSION \

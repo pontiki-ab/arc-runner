@@ -39,9 +39,8 @@ Renovate bumps every `ARG`:
 - Minor and patch updates merge on their own when CI passes.
 - A major update waits for a review. Move the `.nvmrc` files of the app repos together with a Node major.
 - `kubeconform`, `shellcheck`, `shfmt` and `actionlint` are pinned by hand in gha. Bump them together with gha.
-- A `shellcheck` bump fails CI until you also change `SHELLCHECK_SHA256`, because shellcheck publishes no checksum file.
 
-The build checks each download against a checksum. apt packages take the newest version at each build.
+The build checks each download against a checksum, except shellcheck, which publishes none. apt packages take the newest version at each build.
 
 ## Cache patch
 
