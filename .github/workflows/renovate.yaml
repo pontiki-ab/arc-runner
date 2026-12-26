@@ -1,0 +1,30 @@
+# Self-hosted Renovate. It reads /renovate.json5 from the cloned repo.
+name: Renovate
+
+on:
+  schedule:
+    # Opens PRs. A non-major PR turns on GitHub auto-merge and merges when CI passes. The weekly
+    # renovate-sweep session reviews major updates and package replacements.
+    - cron: "13 0 * * *"
+  workflow_dispatch:
+    inputs:
+      logLevel:
+        description: Renovate log level
+        default: info
+        type: choice
+        options: [info, debug]
+      dryRun:
+        description: Dry run. Extract and plan, but open no PRs
+        default: false
+        type: boolean
+
+jobs:
+  renovate:
+    uses: pontiki-ab/gha/.github/workflows/renovate.yaml@v2
+    permissions:
+      contents: read # Renovate uses RENOVATE_TOKEN, not GITHUB_TOKEN
+    with:
+      log-level: ${{ inputs.logLevel || 'info' }}
+      dry-run: ${{ inputs.dryRun || false }}
+    secrets:
+      RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
