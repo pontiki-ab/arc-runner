@@ -34,7 +34,6 @@ jobs:
 
           LC_ALL=C grep -qaP "A\x00C\x00T\x00I\x00O\x00N\x00S\x00_\x00R\x00E\x00S\x00U\x00L\x00T\x00S\x00_\x00O\x00R\x00L\x00" /home/runner/bin/Runner.Worker.dll
         '
-        echo "compressed image size: $(docker save "$IMAGE" | gzip | wc -c) bytes"
 
   yaml:
     runs-on: ubuntu-26.04-arm
