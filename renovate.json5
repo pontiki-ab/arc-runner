@@ -1,4 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>pontiki-ab/gha:default.json5"]
+  "extends": [
+    "github>pontiki-ab/gha:default.json5",
+    // Bumps each `ARG <NAME>_VERSION=` in the Dockerfile from the `# renovate:` comment above it.
+    "customManagers:dockerfileVersions"
+  ]
 }

@@ -15,10 +15,25 @@ jobs:
   docker:
     uses: pontiki-ab/gha/.github/workflows/docker-build-check.yaml@v2
     with:
-      smoke-test: >-
-        docker run --rm --entrypoint bash "$IMAGE" -c
-        'gh --version && make --version && gcc --version && zstd --version && jq --version && git --version &&
-        LC_ALL=C grep -qaP "A\x00C\x00T\x00I\x00O\x00N\x00S\x00_\x00R\x00E\x00S\x00U\x00L\x00T\x00S\x00_\x00O\x00R\x00L\x00" /home/runner/bin/Runner.Worker.dll'
+      smoke-test: |
+        docker run --rm --entrypoint bash "$IMAGE" -euo pipefail -c '
+          gh --version; make --version; gcc --version; g++ --version; zstd --version; jq --version; git --version
+          xz --version; bzip2 --help; ss -V; pipx --version
+          dpkg -s libnss3 libgbm1 xvfb > /dev/null
+
+          for tool in go node helm; do
+            test -f "$RUNNER_TOOL_CACHE/$tool"/*/x64.complete
+            test -w "$RUNNER_TOOL_CACHE/$tool"
+          done
+          "$RUNNER_TOOL_CACHE"/go/*/x64/bin/go version
+          "$RUNNER_TOOL_CACHE"/node/*/x64/bin/node --version
+          "$RUNNER_TOOL_CACHE"/helm/*/x64/linux-amd64/helm version
+
+          yq --version; golangci-lint --version; hadolint --version; kubeconform -v
+          shellcheck --version; shfmt --version; actionlint --version; zizmor --version; yamllint --version
+
+          LC_ALL=C grep -qaP "A\x00C\x00T\x00I\x00O\x00N\x00S\x00_\x00R\x00E\x00S\x00U\x00L\x00T\x00S\x00_\x00O\x00R\x00L\x00" /home/runner/bin/Runner.Worker.dll
+        '
 
   yaml:
     runs-on: ubuntu-26.04-arm
