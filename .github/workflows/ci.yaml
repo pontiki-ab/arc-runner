@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  docker:
+    uses: pontiki-ab/gha/.github/workflows/docker-build-check.yaml@v2
+    with:
+      smoke-test: >-
+        docker run --rm --entrypoint bash "$IMAGE" -c
+        'gh --version && make --version && gcc --version && zstd --version && jq --version && git --version &&
+        LC_ALL=C grep -qaP "A\x00C\x00T\x00I\x00O\x00N\x00S\x00_\x00R\x00E\x00S\x00U\x00L\x00T\x00S\x00_\x00O\x00R\x00L\x00" /home/runner/bin/Runner.Worker.dll'
+
+  yaml:
+    runs-on: ubuntu-26.04-arm
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pontiki-ab/gha/.github/actions/yaml-checks@v2
+      - uses: pontiki-ab/gha/.github/actions/validate-renovate-config@v2
