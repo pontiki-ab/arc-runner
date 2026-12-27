@@ -72,6 +72,7 @@ ARG KUBECONFORM_VERSION=v0.8.0
 # shellcheck publishes no checksum file, so this download is pinned by version only, as in gha.
 # renovate: datasource=github-releases depName=koalaman/shellcheck
 ARG SHELLCHECK_VERSION=v0.12.0
+# shfmt stopped publishing a checksum file in v3.15.0. go install checks the module against sum.golang.org.
 # renovate: datasource=github-releases depName=mvdan/sh
 ARG SHFMT_VERSION=v3.15.0
 # renovate: datasource=github-releases depName=rhysd/actionlint
@@ -99,11 +100,8 @@ RUN url=https://github.com/mikefarah/yq/releases/download/$YQ_VERSION \
  && curl -fsSLO "https://github.com/koalaman/shellcheck/releases/download/$SHELLCHECK_VERSION/$f" \
  && tar -xJf "$f" "shellcheck-$SHELLCHECK_VERSION/shellcheck" \
  && install "shellcheck-$SHELLCHECK_VERSION/shellcheck" /usr/local/bin/ \
- && url=https://github.com/mvdan/sh/releases/download/$SHFMT_VERSION \
- && f="shfmt_${SHFMT_VERSION}_linux_amd64" \
- && curl -fsSLO "$url/$f" \
- && curl -fsSL "$url/sha256sums.txt" | grep " $f\$" | sha256sum -c - \
- && install "$f" /usr/local/bin/shfmt \
+ && GOBIN=/usr/local/bin GOPATH=/tmp/downloads/gopath GOCACHE=/tmp/downloads/gocache GOTOOLCHAIN=local \
+    "$RUNNER_TOOL_CACHE/go/$GO_VERSION/x64/bin/go" install "mvdan.cc/sh/v3/cmd/shfmt@$SHFMT_VERSION" \
  && url=https://github.com/rhysd/actionlint/releases/download/$ACTIONLINT_VERSION \
  && f="actionlint_${ACTIONLINT_VERSION#v}_linux_amd64.tar.gz" \
  && curl -fsSLO "$url/$f" \
