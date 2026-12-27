@@ -68,14 +68,14 @@ ARG GOLANGCI_LINT_VERSION=v2.16.0
 # renovate: datasource=github-releases depName=hadolint/hadolint
 ARG HADOLINT_VERSION=v2.17.0
 # renovate: datasource=github-releases depName=yannh/kubeconform
-ARG KUBECONFORM_VERSION=v0.6.7
+ARG KUBECONFORM_VERSION=v0.8.0
 # shellcheck publishes no checksum file, so this download is pinned by version only, as in gha.
 # renovate: datasource=github-releases depName=koalaman/shellcheck
-ARG SHELLCHECK_VERSION=v0.10.0
+ARG SHELLCHECK_VERSION=v0.12.0
 # renovate: datasource=github-releases depName=mvdan/sh
-ARG SHFMT_VERSION=v3.10.0
+ARG SHFMT_VERSION=v3.15.0
 # renovate: datasource=github-releases depName=rhysd/actionlint
-ARG ACTIONLINT_VERSION=v1.7.7
+ARG ACTIONLINT_VERSION=v1.7.12
 RUN url=https://github.com/mikefarah/yq/releases/download/$YQ_VERSION \
  && curl -fsSLO "$url/yq_linux_amd64" \
  && curl -fsSL "$url/checksums-bsd" | grep '^SHA256 (yq_linux_amd64) =' | sha256sum -c - \
