@@ -19,6 +19,6 @@ permissions:
 
 jobs:
   build-push:
-    uses: pontiki-ab/gha/.github/workflows/docker-build-release.yaml@v2
+    uses: pontiki-ab/gha/.github/workflows/docker-build-release.yaml@360f8fbe04454d21779953298149d9864905bc27 # v2
     with:
       platforms: linux/amd64
