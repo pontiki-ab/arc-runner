@@ -66,7 +66,7 @@ ARG YQ_VERSION=v4.55.1
 # renovate: datasource=github-releases depName=golangci/golangci-lint
 ARG GOLANGCI_LINT_VERSION=v2.16.0
 # renovate: datasource=github-releases depName=hadolint/hadolint
-ARG HADOLINT_VERSION=v2.17.0
+ARG HADOLINT_VERSION=v2.18.0
 # renovate: datasource=github-releases depName=yannh/kubeconform
 ARG KUBECONFORM_VERSION=v0.8.0
 # shellcheck publishes no checksum file, so this download is pinned by version only, as in gha.
