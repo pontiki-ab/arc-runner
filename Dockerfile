@@ -66,7 +66,7 @@ ARG YQ_VERSION=v4.55.1
 # renovate: datasource=github-releases depName=golangci/golangci-lint
 ARG GOLANGCI_LINT_VERSION=v2.16.0
 # renovate: datasource=github-releases depName=hadolint/hadolint
-ARG HADOLINT_VERSION=v2.18.0
+ARG HADOLINT_VERSION=v2.19.0
 # renovate: datasource=github-releases depName=yannh/kubeconform
 ARG KUBECONFORM_VERSION=v0.8.0
 # shellcheck publishes no checksum file, so this download is pinned by version only, as in gha.
@@ -111,7 +111,7 @@ RUN url=https://github.com/mikefarah/yq/releases/download/$YQ_VERSION \
  && rm -rf /tmp/downloads/*
 
 # renovate: datasource=pypi depName=zizmor
-ARG ZIZMOR_VERSION=1.33.1
+ARG ZIZMOR_VERSION=1.34.0
 # renovate: datasource=pypi depName=yamllint
 ARG YAMLLINT_VERSION=1.38.0
 RUN export PIPX_HOME=/opt/pipx PIPX_BIN_DIR=/usr/local/bin \

@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   docker:
-    uses: pontiki-ab/gha/.github/workflows/docker-build-check.yaml@173eda1bef84f8de9c91305de587ab16fd5c02f4 # v2.3.0
+    uses: pontiki-ab/gha/.github/workflows/docker-build-check.yaml@f24bd599b11c086fde5162e8d565be9c7029e945 # v2.9.0
     with:
       smoke-test: |
         docker run --rm --entrypoint bash "$IMAGE" -euo pipefail -c '
@@ -41,5 +41,5 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: pontiki-ab/gha/.github/actions/yaml-checks@173eda1bef84f8de9c91305de587ab16fd5c02f4 # v2.3.0
-      - uses: pontiki-ab/gha/.github/actions/validate-renovate-config@173eda1bef84f8de9c91305de587ab16fd5c02f4 # v2.3.0
+      - uses: pontiki-ab/gha/.github/actions/yaml-checks@f24bd599b11c086fde5162e8d565be9c7029e945 # v2.9.0
+      - uses: pontiki-ab/gha/.github/actions/validate-renovate-config@f24bd599b11c086fde5162e8d565be9c7029e945 # v2.9.0
